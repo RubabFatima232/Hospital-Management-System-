@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}My Appointments - Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2><i class="fas fa-calendar-alt me-2"></i>My Appointments</h2>
+                <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    {% if appointments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Patient</th>
+                                    <th>Time</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Fee</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appointment in appointments %}
+                                <tr>
+                                    <td>{{ appointment.date }}</td>
+                                    <td>{{ appointment.patient_name }}</td>
+                                    <td>{{ appointment.time_slot }}</td>
+                                    <td>{{ appointment.reason[:50] if appointment.reason else 'N/A' }}</td>
+                                    <td>
+                                        <form method="POST" action="{{ url_for('doctor_update_appointment', appointment_id=appointment._id) }}" style="display: inline;">
+                                            <select name="status" class="form-select form-select-sm" onchange="this.form.submit()" style="width: 120px;">
+                                                <option value="pending" {% if appointment.status == 'pending' %}selected{% endif %}>Pending</option>
+                                                <option value="confirmed" {% if appointment.status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                                                <option value="completed" {% if appointment.status == 'completed' %}selected{% endif %}>Completed</option>
+                                                <option value="cancelled" {% if appointment.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                    <td>${{ appointment.fee }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#notesModal{{ appointment._id }}">
+                                            <i class="fas fa-notes-medical"></i> Add Notes
+                                        </button>
+                                        
+                                        <!-- Notes Modal -->
+                                        <div class="modal fade" id="notesModal{{ appointment._id }}" tabindex="-1">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title">Add Medical Notes</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                    </div>
+                                                    <form method="POST" action="{{ url_for('doctor_update_appointment', appointment_id=appointment._id) }}">
+                                                        <div class="modal-body">
+                                                            <input type="hidden" name="status" value="{{ appointment.status }}">
+                                                            <div class="mb-3">
+                                                                <label class="form-label">Patient: {{ appointment.patient_name }}</label>
+                                                                <textarea class="form-control" name="notes" rows="4" placeholder="Enter diagnosis, prescription, or medical notes...">{{ appointment.doctor_notes or '' }}</textarea>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                            <button type="submit" class="btn btn-primary">Save Notes</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-calendar-alt fa-4x text-muted mb-3"></i>
+                        <p>No appointments found.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

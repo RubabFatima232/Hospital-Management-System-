@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}My Prescriptions - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4"><i class="fas fa-prescription-bottle"></i> My Prescriptions</h1>
+
+    {% if prescriptions %}
+        <div class="row">
+            {% for rx in prescriptions %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">{{ rx.doctor_name }}</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Date:</strong> {{ rx.created_at.strftime('%B %d, %Y') }}</p>
+                            <p><strong>Diagnosis:</strong> {{ rx.diagnosis }}</p>
+                            
+                            <h6 class="mt-3">Medicines:</h6>
+                            <ul class="list-group list-group-flush">
+                                {% for med in rx.medicines %}
+                                    <li class="list-group-item">
+                                        <strong>{{ med.name }}</strong><br>
+                                        <small class="text-muted">{{ med.dosage }}</small>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                            
+                            <p class="mt-3"><strong>Instructions:</strong></p>
+                            <p class="text-muted">{{ rx.instructions }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            <i class="fas fa-info-circle"></i> No prescriptions available yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

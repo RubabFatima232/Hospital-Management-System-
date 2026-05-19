@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4"><i class="fas fa-tachometer-alt"></i> Doctor Dashboard</h1>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card border-left-primary shadow">
+                <div class="card-body">
+                    <div class="text-primary font-weight-bold text-uppercase small">Total Appointments</div>
+                    <div class="h3 mb-0">{{ stats.total }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-left-warning shadow">
+                <div class="card-body">
+                    <div class="text-warning font-weight-bold text-uppercase small">Pending</div>
+                    <div class="h3 mb-0">{{ stats.pending }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-left-success shadow">
+                <div class="card-body">
+                    <div class="text-success font-weight-bold text-uppercase small">Completed</div>
+                    <div class="h3 mb-0">{{ stats.completed }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-left-info shadow">
+                <div class="card-body">
+                    <div class="text-info font-weight-bold text-uppercase small">Today's Appointments</div>
+                    <div class="h3 mb-0">{{ stats.today }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <a href="/doctor/appointments" class="card text-decoration-none">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-alt" style="font-size: 40px; color: #0d6efd;"></i>
+                    <h5 class="card-title mt-3">View Appointments</h5>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="/doctor/prescriptions" class="card text-decoration-none">
+                <div class="card-body text-center">
+                    <i class="fas fa-prescription-bottle" style="font-size: 40px; color: #28a745;"></i>
+                    <h5 class="card-title mt-3">Manage Prescriptions</h5>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="/doctor/profile" class="card text-decoration-none">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-md" style="font-size: 40px; color: #ffc107;"></i>
+                    <h5 class="card-title mt-3">My Profile</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Today's Appointments -->
+    {% if today_appointments %}
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <i class="fas fa-list"></i> Today's Appointments
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Patient</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for appt in today_appointments %}
+                                        <tr>
+                                            <td><strong>{{ appt.time_slot }}</strong></td>
+                                            <td>{{ appt.patient_name }}</td>
+                                            <td>{{ appt.reason }}</td>
+                                            <td>
+                                                <span class="badge bg-{% if appt.status == 'completed' %}success{% elif appt.status == 'pending' %}warning{% else %}info{% endif %}">
+                                                    {{ appt.status|upper }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a href="/doctor/appointments" class="btn btn-sm btn-info">Details</a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <style>
+        .border-left-primary { border-left: 4px solid #0d6efd; }
+        .border-left-success { border-left: 4px solid #28a745; }
+        .border-left-warning { border-left: 4px solid #ffc107; }
+        .border-left-info { border-left: 4px solid #17a2b8; }
+        .card { transition: box-shadow 0.3s ease-in-out; }
+        .card:hover { box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15) !important; }
+    </style>
+</div>
+{% endblock %}

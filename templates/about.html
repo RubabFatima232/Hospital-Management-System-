@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">About Our Hospital</h1>
+    
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <p class="lead">Welcome to City Hospital, a leading healthcare institution dedicated to providing exceptional medical services and patient care.</p>
+            <p>Our hospital is equipped with state-of-the-art medical facilities and staffed by experienced healthcare professionals committed to improving the health and wellness of our patients.</p>
+        </div>
+        <div class="col-md-6">
+            <div class="bg-light p-5 rounded text-center">
+                <i class="fas fa-hospital" style="font-size: 100px; color: #0d6efd;"></i>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mb-4">Our Services</h2>
+    <div class="row mb-5">
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-stethoscope text-primary"></i> General Medicine</h5>
+                    <p class="card-text">Comprehensive primary healthcare services for all ages.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-heart text-danger"></i> Cardiology</h5>
+                    <p class="card-text">Expert heart care and cardiovascular disease treatment.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-brain text-info"></i> Neurology</h5>
+                    <p class="card-text">Specialized neurological disorder diagnosis and treatment.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-child text-success"></i> Pediatrics</h5>
+                    <p class="card-text">Specialized healthcare for infants, children, and adolescents.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mb-4">Why Choose Us?</h2>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="text-center">
+                <i class="fas fa-award" style="font-size: 40px; color: #0d6efd;"></i>
+                <h5 class="mt-3">Expert Doctors</h5>
+                <p>Highly qualified and experienced medical professionals.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="text-center">
+                <i class="fas fa-hospital" style="font-size: 40px; color: #0d6efd;"></i>
+                <h5 class="mt-3">Modern Facilities</h5>
+                <p>Latest medical equipment and technology.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="text-center">
+                <i class="fas fa-users" style="font-size: 40px; color: #0d6efd;"></i>
+                <h5 class="mt-3">Patient Care</h5>
+                <p>Dedicated to exceptional patient experience.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

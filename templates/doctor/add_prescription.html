@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Add Prescription - Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-prescription me-2"></i>Add New Prescription</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="patient_name" class="form-label">Patient Name *</label>
+                            <select class="form-select" id="patient_name" name="patient_name" required>
+                                <option value="">Select patient...</option>
+                                {% for patient in patients %}
+                                <option value="{{ patient }}">{{ patient }}</option>
+                                {% endfor %}
+                            </select>
+                            {% if not patients %}
+                            <small class="text-muted">No patients found with completed appointments.</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="diagnosis" class="form-label">Diagnosis *</label>
+                            <textarea class="form-control" id="diagnosis" name="diagnosis" rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Medicines Prescribed</label>
+                            <div id="medicinesContainer">
+                                <div class="medicine-entry row mb-2">
+                                    <div class="col-md-5">
+                                        <input type="text" class="form-control" name="medicine[]" placeholder="Medicine name">
+                                    </div>
+                                    <div class="col-md-5">
+                                        <input type="text" class="form-control" name="dosage[]" placeholder="Dosage (e.g., 1 tablet twice daily)">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button type="button" class="btn btn-danger remove-medicine" style="display: none;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="addMedicineBtn" class="btn btn-sm btn-secondary mt-2">
+                                <i class="fas fa-plus"></i> Add Another Medicine
+                            </button>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="instructions" class="form-label">Instructions</label>
+                            <textarea class="form-control" id="instructions" name="instructions" rows="3" 
+                                      placeholder="Any special instructions for the patient..."></textarea>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Save Prescription
+                            </button>
+                            <a href="{{ url_for('doctor_prescriptions_list') }}" class="btn btn-secondary">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('addMedicineBtn').addEventListener('click', function() {
+        const container = document.getElementById('medicinesContainer');
+        const medicineCount = container.children.length;
+        const newEntry = document.createElement('div');
+        newEntry.className = 'medicine-entry row mb-2';
+        newEntry.innerHTML = `
+            <div class="col-md-5">
+                <input type="text" class="form-control" name="medicine[]" placeholder="Medicine name">
+            </div>
+            <div class="col-md-5">
+                <input type="text" class="form-control" name="dosage[]" placeholder="Dosage (e.g., 1 tablet twice daily)">
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-danger remove-medicine">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+        container.appendChild(newEntry);
+        
+        newEntry.querySelector('.remove-medicine').addEventListener('click', function() {
+            newEntry.remove();
+        });
+        
+        // Show all remove buttons
+        document.querySelectorAll('.remove-medicine').forEach(btn => {
+            btn.style.display = 'inline-block';
+        });
+    });
+    
+    // Initially hide remove button for first medicine if it's empty
+    const firstRemoveBtn = document.querySelector('.remove-medicine');
+    if (firstRemoveBtn) {
+        firstRemoveBtn.style.display = 'none';
+    }
+</script>
+{% endblock %}

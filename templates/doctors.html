@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Our Doctors - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Our Medical Team</h1>
+    
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" class="row g-3">
+                <div class="col-md-6">
+                    <label for="specialization" class="form-label">Filter by Specialization</label>
+                    <select class="form-select" id="specialization" name="specialization" onchange="this.form.submit()">
+                        <option value="">All Specializations</option>
+                        {% for spec in specializations %}
+                            <option value="{{ spec }}" {% if selected_spec == spec %}selected{% endif %}>{{ spec }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <a href="/doctors" class="btn btn-outline-secondary">Clear Filters</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Doctors Grid -->
+    <div class="row">
+        {% if doctors %}
+            {% for doctor in doctors %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm hover-shadow">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="flex-grow-1">
+                                    <h5 class="card-title mb-0">{{ doctor.name }}</h5>
+                                    <p class="text-primary fw-bold">{{ doctor.specialization }}</p>
+                                </div>
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-star"></i> {{ doctor.rating }}
+                                </span>
+                            </div>
+
+                            <p class="card-text text-muted">
+                                <i class="fas fa-briefcase"></i> {{ doctor.experience }} experience
+                            </p>
+
+                            <p class="card-text">{{ doctor.bio[:100] }}...</p>
+
+                            <div class="mb-3">
+                                <span class="badge bg-info">{{ doctor.specialization }}</span>
+                            </div>
+
+                            <p class="card-text">
+                                <strong class="text-success">Consultation Fee: ${{ doctor.fee }}</strong>
+                            </p>
+
+                            <p class="text-muted">
+                                <i class="fas fa-phone"></i> {{ doctor.phone }}
+                            </p>
+
+                            {% if current_user.is_authenticated and current_user.is_patient %}
+                                <a href="/patient/book-appointment" class="btn btn-primary w-100">
+                                    <i class="fas fa-calendar"></i> Book Appointment
+                                </a>
+                            {% elif not current_user.is_authenticated %}
+                                <a href="/register" class="btn btn-primary w-100">
+                                    <i class="fas fa-user-plus"></i> Register to Book
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle"></i> No doctors found with the selected filters.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.hover-shadow {
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+}
+</style>
+{% endblock %}

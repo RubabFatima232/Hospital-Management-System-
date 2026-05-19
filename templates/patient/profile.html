@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4"><i class="fas fa-user"></i> My Profile</h1>
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form method="POST" action="/patient/profile">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" value="{{ patient.name }}" disabled>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" value="{{ patient.email }}" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" value="{{ patient.get('phone', '') }}">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="dob" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dob" name="dob" value="{{ patient.get('dob', '') }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="gender" class="form-label">Gender</label>
+                                    <select class="form-select" id="gender" name="gender">
+                                        <option value="">Select Gender</option>
+                                        <option value="Male" {% if patient.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+                                        <option value="Female" {% if patient.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+                                        <option value="Other" {% if patient.get('gender') == 'Other' %}selected{% endif %}>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="blood_group" class="form-label">Blood Group</label>
+                                    <select class="form-select" id="blood_group" name="blood_group">
+                                        <option value="">Select Blood Group</option>
+                                        <option value="A+" {% if patient.get('blood_group') == 'A+' %}selected{% endif %}>A+</option>
+                                        <option value="A-" {% if patient.get('blood_group') == 'A-' %}selected{% endif %}>A-</option>
+                                        <option value="B+" {% if patient.get('blood_group') == 'B+' %}selected{% endif %}>B+</option>
+                                        <option value="B-" {% if patient.get('blood_group') == 'B-' %}selected{% endif %}>B-</option>
+                                        <option value="O+" {% if patient.get('blood_group') == 'O+' %}selected{% endif %}>O+</option>
+                                        <option value="O-" {% if patient.get('blood_group') == 'O-' %}selected{% endif %}>O-</option>
+                                        <option value="AB+" {% if patient.get('blood_group') == 'AB+' %}selected{% endif %}>AB+</option>
+                                        <option value="AB-" {% if patient.get('blood_group') == 'AB-' %}selected{% endif %}>AB-</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="3">{{ patient.get('address', '') }}</textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary py-2">
+                            <i class="fas fa-save"></i> Update Profile
+                        </button>
+
+                        <a href="/patient/dashboard" class="btn btn-outline-secondary py-2">
+                            Cancel
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

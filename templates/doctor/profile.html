@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Profile - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4"><i class="fas fa-user-md"></i> My Profile</h1>
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form method="POST" action="/doctor/profile">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" value="{{ doctor.name }}" disabled>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="specialization" class="form-label">Specialization</label>
+                                    <input type="text" class="form-control" value="{{ doctor.specialization }}" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" value="{{ doctor.phone }}">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="fee" class="form-label">Consultation Fee ($)</label>
+                                    <input type="number" class="form-control" id="fee" name="fee" value="{{ doctor.fee }}" step="0.01">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="experience" class="form-label">Experience</label>
+                                    <input type="text" class="form-control" id="experience" name="experience" value="{{ doctor.experience }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="bio" class="form-label">Bio</label>
+                            <textarea class="form-control" id="bio" name="bio" rows="4">{{ doctor.bio }}</textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary py-2">
+                            <i class="fas fa-save"></i> Update Profile
+                        </button>
+
+                        <a href="/doctor" class="btn btn-outline-secondary py-2">
+                            Cancel
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

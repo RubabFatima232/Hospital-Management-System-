@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0">
+    <!-- Hero Section -->
+    <section class="hero bg-primary text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold mb-3">Welcome to City Hospital</h1>
+                    <p class="lead mb-4">Providing excellent healthcare services with modern facilities and experienced professionals.</p>
+                    <div class="d-flex gap-3">
+                        {% if not current_user.is_authenticated %}
+                            <a href="/register" class="btn btn-light btn-lg">Get Started</a>
+                            <a href="/doctors" class="btn btn-outline-light btn-lg">View Doctors</a>
+                        {% else %}
+                            <a href="/dashboard" class="btn btn-light btn-lg">Go to Dashboard</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-center">
+                        <i class="fas fa-hospital" style="font-size: 150px; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Hospital in Numbers</h2>
+            <div class="row">
+                <div class="col-md-3 text-center mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="text-primary">{{ stats.doctors }}</h3>
+                            <p class="text-muted">Expert Doctors</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="text-success">{{ stats.patients }}</h3>
+                            <p class="text-muted">Happy Patients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="text-warning">{{ stats.appointments }}</h3>
+                            <p class="text-muted">Total Appointments</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="text-danger">24/7</h3>
+                            <p class="text-muted">Emergency Care</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Services</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-stethoscope text-primary" style="font-size: 50px;"></i>
+                            <h4 class="card-title mt-3">Consultation</h4>
+                            <p class="card-text">Expert consultation with experienced doctors across all specializations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-prescription-bottle text-success" style="font-size: 50px;"></i>
+                            <h4 class="card-title mt-3">Prescriptions</h4>
+                            <p class="card-text">Digital prescriptions management and medication tracking system.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-calendar-check text-warning" style="font-size: 50px;"></i>
+                            <h4 class="card-title mt-3">Appointments</h4>
+                            <p class="card-text">Easy online appointment booking and management system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Featured Doctors</h2>
+            <div class="row">
+                {% for doctor in doctors %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card border-0 shadow-sm h-100 hover-shadow">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <i class="fas fa-user-md" style="font-size: 60px; color: #0d6efd;"></i>
+                                </div>
+                                <h5 class="card-title">{{ doctor.name }}</h5>
+                                <p class="text-primary"><strong>{{ doctor.specialization }}</strong></p>
+                                <p class="text-muted small">{{ doctor.experience }} experience</p>
+                                <p class="card-text">{{ doctor.bio[:100] }}...</p>
+                                <div class="mb-3">
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-star"></i> {{ doctor.rating }}
+                                    </span>
+                                </div>
+                                <p class="text-success"><strong>${{ doctor.fee }}</strong> per consultation</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">
+                <a href="/doctors" class="btn btn-primary btn-lg">View All Doctors</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="mb-4">Ready to Book an Appointment?</h2>
+            <p class="lead mb-4">Schedule a consultation with our expert doctors today.</p>
+            {% if current_user.is_authenticated %}
+                <a href="/patient/book-appointment" class="btn btn-light btn-lg">Book Appointment</a>
+            {% else %}
+                <a href="/register" class="btn btn-light btn-lg">Register & Book</a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}
